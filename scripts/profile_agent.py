@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Profile agent — regenerates the live section of the profile README.
+"""Profile telemetry reporter — regenerates the live section of the profile README.
 
 Runs on a schedule from .github/workflows/profile-agent.yml. Queries the GitHub
 REST API for what actually happened recently, renders it as markdown, and swaps
@@ -39,6 +39,7 @@ BAR_WIDTH = 34
 TOP_LANGS = 6
 FEED_ROWS = 6
 MAX_AGE_DAYS = 120   # anything older isn't a "recent signal"
+ACTIVE_BUILD_DAYS = 21  # after this, call it "last shipped", not "current"
 MAX_COMPARES = 40    # cap on compare-API lookups per run (rate-limit safety)
 
 # Commits the agent makes itself — never report them back as activity.
@@ -293,7 +294,7 @@ def activity_feed(fresh: list[tuple[datetime, dict]]) -> list[str]:
 
 
 def spotlight(repos: list[dict]) -> list[str]:
-    """The most recently touched repo worth showing off.
+    """Show the most recently touched project with an honest freshness label.
 
     Prefers repos that have a description — a spotlight reading "no
     description yet" undersells the work.
@@ -308,6 +309,10 @@ def spotlight(repos: list[dict]) -> list[str]:
 
     desc = repo.get("description") or "_no description yet_"
     pushed = parse_ts(repo.get("pushed_at"))
+    is_active = bool(
+        pushed and (datetime.now(timezone.utc) - pushed).days <= ACTIVE_BUILD_DAYS
+    )
+    heading = "🔦 Currently building" if is_active else "📦 Last shipped"
     meta = [
         f"`{repo['language']}`" if repo.get("language") else None,
         f"⭐ {repo['stargazers_count']}" if repo.get("stargazers_count") else None,
@@ -315,7 +320,7 @@ def spotlight(repos: list[dict]) -> list[str]:
         f"last push {fmt_date(pushed)}" if pushed else None,
     ]
     return [
-        f"### 🔦 Currently in the workshop — {repo_link(repo['full_name'])}",
+        f"### {heading} — {repo_link(repo['full_name'])}",
         "",
         f"> {desc}",
         "",

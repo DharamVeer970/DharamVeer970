@@ -40,9 +40,25 @@ $ agent.invoke("who is dharam veer?")
 ✔ 3 steps · 0 hallucinations · returning control to user
 ```
 
+> I build agents around a simple rule: reasoning should be flexible, but actions should be observable, bounded, and safe.
+
+---
+
+## `>` Agent systems, at a glance
+
+| System | What proves it is agentic | Production-minded constraint |
+|---|---|---|
+| [**Wilco**](https://github.com/DharamVeer970/Wilco) | Voice-driven agent runtime with **90 Windows tools**, MCP exposure, and provider-swappable tool calling | Explicit confirmation before delete, shutdown, or send actions |
+| [**Self-Healing DevOps Agent**](https://github.com/DharamVeer970/Self_Healing_Devops) | Observe → diagnose → decide → heal → verify feedback loop | LLM explains the root cause; deterministic code decides and acts |
+| [**LinkedIn Post Automation**](https://github.com/DharamVeer970/LinkedIN_Post_Automation) | Research, draft, critique, image generation, vision QA, and scheduled publishing | Quality checks before publishing—not one-shot generation |
+
+<sub>Interested in a system that can use tools safely and reliably? The project pages contain the implementation details.</sub>
+
 ---
 
 ## `>` Featured work
+
+<sub>Selected systems where orchestration, tool use, and verification are part of the product—not an afterthought.</sub>
 
 ### 🎙️ Wilco — Voice-Controlled Agent for Windows
 
@@ -50,7 +66,7 @@ $ agent.invoke("who is dharam veer?")
 
 Not a wrapper around a chat API — a full agent runtime with two execution paths, a safety gate, and real system access.
 
-| | |
+| Capability | Why it matters |
 |---|---|
 | **Dual execution** | Instant regex path for common commands, full tool-calling agent loop for everything else — so trivial requests never pay LLM latency |
 | **90 tools** | Apps, files, folders, volume, brightness, media, Windows settings, controls inside any window, web search, YouTube, PowerShell |
@@ -68,14 +84,18 @@ Not a wrapper around a chat API — a full agent runtime with two execution path
 
 ### More agents I've shipped
 
+<sub>Each project has a clear autonomy boundary: the model can reason, while policy and deterministic code govern real-world actions.</sub>
+
 | Project | What it does | Stack |
 |---|---|---|
 | [**Self-Healing DevOps Agent**](https://github.com/DharamVeer970/Self_Healing_Devops) | Watches a service and runs observe → diagnose → decide → heal → verify → report on loop. The LLM writes the root-cause analysis; deterministic code decides and acts — that split is what keeps the autonomy safe | Python · LangGraph · LLM · no Docker |
 | [**LinkedIn Post Automation**](https://github.com/DharamVeer970/LinkedIN_Post_Automation) | Picks a fresh topic, drafts a post, self-critiques and revises, generates an explainer image, QA-checks the image text with a vision model, then publishes — every 4 days, unattended | Python · LangGraph · Gemini · Cloudflare Workers AI · ChromaDB · GitHub Actions |
 | **Trading Agent** `private` | Autonomous market-analysis agent — signal ingestion, LLM reasoning over indicators, decision logging | Python · LLM tool calling |
-| [**Profile Agent**](scripts/profile_agent.py) | The scheduled agent that keeps the live section of this README current — see below | Python stdlib · GitHub API · GitHub Actions |
+| [**Profile Telemetry Reporter**](scripts/profile_agent.py) | A deterministic scheduled job that turns public GitHub activity into the live profile signal below | Python stdlib · GitHub API · GitHub Actions |
 
 ### Full-stack builds
+
+<sub>The same product mindset applied beyond agents: useful interfaces, reliable data flows, and deliberate constraints.</sub>
 
 | Project | What it does | Stack |
 |---|---|---|
@@ -104,7 +124,7 @@ Not a wrapper around a chat API — a full agent runtime with two execution path
 ## `>` How I architect agents
 
 Every system I build follows the same spine: **plan → route → act → remember → critique → repeat.**
-The critic loop is the part most "AI apps" skip — and it's the reason they break in production.
+The critic loop is the part most "AI apps" skip — and it is where production failures usually surface. Tool access, memory, and verification are treated as first-class system components.
 
 <div align="center">
 
@@ -115,6 +135,8 @@ The critic loop is the part most "AI apps" skip — and it's the reason they bre
 ---
 
 ## `>` Tech arsenal
+
+<sub>Tools I have used to build, evaluate, automate, and ship products. The stack follows the problem—not the hype cycle.</sub>
 
 <details open>
 <summary><b>🤖 Agentic AI &amp; LLM</b></summary>
@@ -195,7 +217,9 @@ The critic loop is the part most "AI apps" skip — and it's the reason they bre
 
 ---
 
-## `>` By the numbers
+## `>` Open-source signals
+
+<sub>A compact view of public traction and project activity. The live report below provides the detailed signal.</sub>
 
 <div align="center">
 
@@ -243,15 +267,15 @@ The critic loop is the part most "AI apps" skip — and it's the reason they bre
 
 ---
 
-## `>` Live agent log
+## `>` Live engineering signal
 
-> This block isn't hand-written. A scheduled agent ([`scripts/profile_agent.py`](scripts/profile_agent.py))
-> wakes up daily, queries the GitHub API, and rewrites everything between the markers below —
-> then commits only if something actually changed. My README maintains itself.
+> This block is generated by a deterministic scheduled job ([`scripts/profile_agent.py`](scripts/profile_agent.py)).
+> It queries the GitHub API daily, rewrites the section only when the underlying activity changes,
+> and calls older work “last shipped” rather than pretending that it is current.
 
 <!-- AGENT-LOG:START -->
 
-### 🔦 Currently in the workshop — [`LinkedIN_Post_Automation`](https://github.com/DharamVeer970/LinkedIN_Post_Automation)
+### 🔦 Currently building — [`LinkedIN_Post_Automation`](https://github.com/DharamVeer970/LinkedIN_Post_Automation)
 
 > Autonomous LinkedIn posting agent — LangGraph-orchestrated pipeline that generates unique AI content + images (Gemini + Cloudflare) and auto-publishes every 4 days via GitHub Actions.
 
@@ -286,6 +310,8 @@ TypeScript  ██░░░░░░░░░░░░░░░░░░░░�
 ---
 
 ## `>` What's next
+
+<sub>What I am deliberately building depth in next—agent systems that earn autonomy through measurement and safeguards.</sub>
 
 ```yaml
 now:
@@ -322,6 +348,8 @@ open_to:
 <div align="center">
 
 ## `>` Let's build something autonomous
+
+<p>Have a workflow that needs reliable tool use, sensible guardrails, or an agent that can verify its own work? I would love to hear about it.</p>
 
 <a href="mailto:dharamveeer4@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
 <a href="https://www.linkedin.com/in/dharam-veer-657711226/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>

@@ -1,7 +1,7 @@
-name: Profile Agent
+name: Profile Telemetry
 
 # Wakes up daily, asks the GitHub API what actually happened, and rewrites the
-# "live agent log" section of README.md. Commits only when the output changed.
+# live engineering-signal section of README.md. Commits only when the output changed.
 
 on:
   schedule:
