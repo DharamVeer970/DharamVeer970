@@ -254,8 +254,9 @@ The critic loop is the part most "AI apps" skip — and it is where production f
 <br/><br/>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=DharamVeer970&theme=github-compact&bg_color=0d1117&color=c9d1d9&line=8957e5&point=1f6feb&area=true&hide_border=true" />
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=DharamVeer970&theme=github-light&line=8957e5&point=1f6feb&area=true&hide_border=true" width="100%" alt="Contribution activity graph" />
+  <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-rainbow.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-green-animate.svg" />
+  <img src="./profile-3d-contrib/profile-night-rainbow.svg" width="100%" alt="3D isometric contribution graph" />
 </picture>
 
 <picture>
