@@ -229,7 +229,7 @@ The critic loop is the part most "AI apps" skip — and it is where production f
 
 <img src="https://img.shields.io/github/followers/DharamVeer970?style=for-the-badge&logo=github&logoColor=white&label=Followers&labelColor=161b22&color=1f6feb" alt="GitHub followers" />
 <img src="https://img.shields.io/github/stars/DharamVeer970/Wilco?style=for-the-badge&logo=github&logoColor=white&label=Wilco%20stars&labelColor=161b22&color=8957e5" alt="Stars on Wilco" />
-<img src="https://img.shields.io/github/last-commit/DharamVeer970/Wilco?style=for-the-badge&logo=git&logoColor=white&label=Last%20commit&labelColor=161b22&color=238636" alt="Last commit to Wilco" />
+<img src="https://img.shields.io/github/last-commit/DharamVeer970/Wilco?style=for-the-badge&logo=git&logoColor=white&label=Wilco%20last%20commit&labelColor=161b22&color=238636" alt="Wilco last commit" />
 
 <br/><br/>
 
