@@ -281,12 +281,6 @@ The critic loop is the part most "AI apps" skip — and it is where production f
 
 `Python` · last push 14 Dec 2026
 
-### 📡 Recent signals
-
-| date | what |
-|:--|:--|
-| `19 Nov 2026` | pushed **1 commit** to [`LinkedIN_Post_Automation`](https://github.com/DharamVeer970/LinkedIN_Post_Automation) |
-
 ### 🧬 What I actually write
 
 <sub>share of public projects by primary language · notebooks count as Python · tutorial and practice repos excluded</sub>
