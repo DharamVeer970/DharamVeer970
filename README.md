@@ -285,7 +285,7 @@ The critic loop is the part most "AI apps" skip — and it is where production f
 
 | date | what |
 |:--|:--|
-| `26 Dec 2026` | pushed **1 commit** to [`LinkedIN_Post_Automation`](https://github.com/DharamVeer970/LinkedIN_Post_Automation) |
+| `26 Dec 2026` | pushed **3 commits** to [`LinkedIN_Post_Automation`](https://github.com/DharamVeer970/LinkedIN_Post_Automation) |
 
 ### 🧬 What I actually write
 
